@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Quoted JSON strings in `initialState`, `SetState`, `Conditional`, `Navigate` args and `UpdateList` items are kept as `String`. Before, values like `"01234"` or `"true"` were turned into `Int`/`Boolean`, so a `TextField` bound to that state showed an empty, non-editable field.
+
 ## [1.2.0]
 
 ### Added

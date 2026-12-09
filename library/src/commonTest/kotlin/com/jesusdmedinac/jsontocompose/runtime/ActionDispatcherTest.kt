@@ -53,6 +53,32 @@ class ActionDispatcherTest {
         assertEquals(true, visibleHost.state)
     }
 
+    @Test
+    fun setStateKeepsNumericLookingStringAsString() {
+        val zipHost = MutableStateHost("")
+        val stateHosts = mapOf<String, StateHost<*>>("zip" to zipHost)
+        val dispatcher = ActionDispatcher(stateHosts = stateHosts)
+
+        dispatcher.dispatch(
+            ComposeAction.SetState(stateKey = "zip", value = JsonPrimitive("01234"))
+        )
+
+        assertEquals("01234", zipHost.state)
+    }
+
+    @Test
+    fun setStateKeepsBooleanLookingStringAsString() {
+        val answerHost = MutableStateHost("")
+        val stateHosts = mapOf<String, StateHost<*>>("answer" to answerHost)
+        val dispatcher = ActionDispatcher(stateHosts = stateHosts)
+
+        dispatcher.dispatch(
+            ComposeAction.SetState(stateKey = "answer", value = JsonPrimitive("true"))
+        )
+
+        assertEquals("true", answerHost.state)
+    }
+
     // --- Scenario 2: Dispatcher executes ToggleState and flips a boolean StateHost ---
 
     @Test
