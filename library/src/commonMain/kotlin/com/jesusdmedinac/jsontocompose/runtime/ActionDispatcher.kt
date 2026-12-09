@@ -347,9 +347,11 @@ class ActionDispatcher(
 /**
  * Converts a [JsonPrimitive] to its most specific native Kotlin type.
  *
- * Resolution order: Boolean > Int > Float > String.
+ * Quoted JSON strings are always returned as [String] (so `"01234"` or `"true"` stay text).
+ * Unquoted literals resolve in this order: Boolean > Int > Float > String.
  */
 internal fun JsonPrimitive.toNativeValue(): Any? {
+    if (isString) return content
     booleanOrNull?.let { return it }
     intOrNull?.let { return it }
     floatOrNull?.let { return it }

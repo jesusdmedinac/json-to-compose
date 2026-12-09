@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.runComposeUiTest
 import com.jesusdmedinac.jsontocompose.model.ComposeAction
 import com.jesusdmedinac.jsontocompose.model.ComposeDocument
@@ -219,6 +220,27 @@ class DocumentComposeTest {
         onNodeWithTag("TextField").performTextInput("hello")
         // Verify the TextField displays the typed text
         onNodeWithTag("TextField").assertTextEquals("hello")
+    }
+
+    @Test
+    fun textFieldKeepsNumericLookingStringInitialState() = runComposeUiTest {
+        val doc = ComposeDocument(
+            initialState = mapOf(
+                "zip" to JsonPrimitive("01234"),
+            ),
+            root = ComposeNode(
+                type = ComposeType.TextField,
+                properties = NodeProperties.TextFieldProps(
+                    valueStateHostName = "zip",
+                ),
+            ),
+        )
+
+        setContent { doc.ToCompose() }
+
+        onNodeWithTag("TextField").assertTextEquals("01234")
+        onNodeWithTag("TextField").performTextReplacement("98765")
+        onNodeWithTag("TextField").assertTextEquals("98765")
     }
 
     // --- Extra: Custom action handlers are forwarded ---
